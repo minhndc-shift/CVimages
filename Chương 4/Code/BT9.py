@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 dir_path = os.path.dirname(os.path.abspath(__file__))
-img_path = os.path.join(dir_path, 'grayguitar.jpg')
+img_path = os.path.join(dir_path,'..', 'grayguitar.jpg')
 # Đọc ảnh đầu vào dạng ảnh xám
 img_original = cv2.imdecode(np.fromfile(img_path, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
 # Định nghĩa hàm thêm nhiễu muối tiêu
@@ -15,9 +15,9 @@ def add_noisy(image, prob):
     # Vị trí rdm < prob/2 -> Thế bằng nhiễu tiêu
     img_noisy[rdm < prob/2] = 0
     # Vị trí rdm > prob/s -> Thế bằng nhiễu muối
-    img_noisy[rdm >= prob/2 & rdm < prob] = 255
+    img_noisy[(rdm >= prob/2) & (rdm < prob)] = 255
     return img_noisy
-img_noisy = add_noisy(img_original, 0.05)
+img_noisy = add_noisy(img_original, 0.5)
 # Sử dụng hàm có sẵn để lọc ảnh bằng bộ lọc trung vị có sẵn
 img_3 = cv2.medianBlur(img_noisy, 3)
 img_5 = cv2.medianBlur(img_noisy, 5)
@@ -28,7 +28,7 @@ plt.title("1. Ảnh gốc (Original)")
 plt.axis('off') 
 plt.subplot(2, 2, 2) 
 plt.imshow(img_noisy, cmap='gray') 
-plt.title("2. Ảnh Nhiễu Muối Tiêu (p=0.05)") 
+plt.title("2. Ảnh Nhiễu Muối Tiêu (p=0.5)") 
 plt.axis('off') 
 plt.subplot(2, 2, 3) 
 plt.imshow(img_3, cmap='gray') 
