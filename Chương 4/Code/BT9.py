@@ -1,4 +1,6 @@
 # Phần code được thực hiện có sự tham khảo quy trình và cách làm của AI.
+# Nhiễu muối tiêu xác suất 5% được thay bằng 50% để thấy rõ sự khác biệt của ảnh gốc, ảnh nhiễu và ảnh ở 2 phép lọc
+# Ảnh được sử dụng từ nguồn Internet, lưu trong Chương 4/img
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
