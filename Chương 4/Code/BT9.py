@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 dir_path = os.path.dirname(os.path.abspath(__file__))
-img_path = os.path.join(dir_path,'..', 'grayguitar.jpg')
+img_path = os.path.join(dir_path,'..', 'img', 'grayguitar.jpg')
 # Đọc ảnh đầu vào dạng ảnh xám
 img_original = cv2.imdecode(np.fromfile(img_path, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
 # Định nghĩa hàm thêm nhiễu muối tiêu
