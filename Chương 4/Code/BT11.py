@@ -37,3 +37,6 @@ plt.subplot(1,3,3)
 plt.imshow(final, cmap = 'gray')
 plt.title('3. Final image')
 plt.axis('off')
+
+plt.tight_layout()
+plt.show()
