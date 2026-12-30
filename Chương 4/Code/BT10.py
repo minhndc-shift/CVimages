@@ -1,3 +1,5 @@
+# Phần code có sự tham khảo về các bước thực hiện và cách sử dụng các công cụ liên quan từ AI
+# Ảnh trong bài tập là ảnh từ nguồn Internet, đen trắng và được lưu trong thư mục Chương 4/img
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
