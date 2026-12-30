@@ -1,3 +1,4 @@
+# Phần code được thực hiện có sự tham khảo quy trình và cách làm của AI.
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
