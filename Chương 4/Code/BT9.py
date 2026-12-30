@@ -1,8 +1,11 @@
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+import os
+dir_path = os.path.dirname(os.path.abspath(__file__))
+img_path = os.path.join(dir_path, 'grayguitar.jpg')
 # Đọc ảnh đầu vào dạng ảnh xám
-img_original = cv2.imread('Chương 4/img/monochrome-view-person-playing-electric-guitar.jpg', cv2.IMREAD_GRAYSCALE)
+img_original = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
 # Định nghĩa hàm thêm nhiễu muối tiêu
 def add_noisy(image, prob):
     img_noisy = np.copy(image)
@@ -18,4 +21,22 @@ img_noisy = add_noisy(img_original, 0.05)
 # Sử dụng hàm có sẵn để lọc ảnh bằng bộ lọc trung vị có sẵn
 img_3 = cv2.medianBlur(img_noisy, 3)
 img_5 = cv2.medianBlur(img_noisy, 5)
-
+plt.figure(figsize=(12, 10)) 
+plt.subplot(2, 2, 1) 
+plt.imshow(img_original, cmap='gray') 
+plt.title("1. Ảnh gốc (Original)") 
+plt.axis('off') 
+plt.subplot(2, 2, 2) 
+plt.imshow(img_noisy, cmap='gray') 
+plt.title("2. Ảnh Nhiễu Muối Tiêu (p=0.05)") 
+plt.axis('off') 
+plt.subplot(2, 2, 3) 
+plt.imshow(img_3, cmap='gray') 
+plt.title("3. Lọc Trung vị 3x3") 
+plt.axis('off') 
+plt.subplot(2, 2, 4) 
+plt.imshow(img_5, cmap='gray') 
+plt.title("4\. Lọc Trung vị 5x5") 
+plt.axis('off') 
+plt.tight_layout() 
+plt.show()
