@@ -27,6 +27,7 @@ back = np.fft.ifft2(G1)
 final = np.real(back)
 # Hiển thị
 plt.figure(figsize = (10,4))
+
 plt.subplot(1,3,1)
 plt.imshow(img, cmap = 'gray')
 plt.title('1. Original image')
